@@ -4,7 +4,10 @@ Independent of Tk (variant B): the parent never imports tkinter nor builds
 widgets — it only ships forms over the pipe and lets the child render them.
 Widgetisation, layout rendering and submit handling all happen in the child.
 """
+from pathlib import Path
+
 from ..facet import Facet
+from .._lib.ipc_command import IpcCommand
 from ..settings import GuiSettings
 from ..tag import Tag
 from .._lib.subprocess_base import SubprocessAdaptorBase
@@ -27,10 +30,21 @@ class _SubprocessTkFacet(Facet):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._title = ""
+        self._icon_path: Path | None = None
         self._raw_layout: list = []
 
     def set_title(self, title: str):
         self._title = title
+
+    def set_icon(self, path: str | Path):
+        super().set_icon(path)
+        self._icon_path = Path(path).resolve()
+        process = self.adaptor._process
+        if process is not None and process.poll() is None and self.adaptor._write_fd is not None:
+            try:
+                self.adaptor._send(IpcCommand.SET_ICON, self._icon_path)
+            except OSError:
+                pass
 
     def _layout(self, elements):
         self._raw_layout.extend(elements)

@@ -301,6 +301,7 @@ def _make_child_adaptor_class():
             handlers = {
                 'OUTPUT': lambda text: self.after(0, self._append_line, text),
                 'CLEAR_OUTPUT': lambda: self.after(0, self._clear_output),
+                'SET_ICON': lambda path: self.after(0, self.facet.set_icon, path),
                 # The user's settings arrive before the first form; apply them to
                 # this adaptor (created with defaults) so widget building matches.
                 'SETTINGS': lambda settings: setattr(self, 'settings', settings),

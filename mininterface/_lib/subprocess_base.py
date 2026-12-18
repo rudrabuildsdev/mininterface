@@ -167,6 +167,12 @@ class SubprocessAdaptorBase(BackendAdaptor):
                 self._send(IpcCommand.SETTINGS, self.settings)
             except OSError:
                 pass
+            icon_path = getattr(self.facet, "_icon_path", None)
+            if icon_path is not None:
+                try:
+                    self._send(IpcCommand.SET_ICON, icon_path)
+                except OSError:
+                    pass
             # A freshly spawned child has an empty output area. Replay the whole
             # session output so text printed before a window close+reopen survives.
             if self._output_history:

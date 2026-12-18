@@ -60,6 +60,17 @@ class Facet(Generic[EnvClass]):
         """Set the main heading."""
         print("Title", text)
 
+    def set_icon(self, path: str | Path):
+        """Set the window icon when supported by the active interface.
+
+        Non-GUI interfaces ignore the icon, but every interface validates that
+        the supplied path exists.
+
+        Raises:
+            FileNotFoundError: If *path* does not exist.
+        """
+        Path(path).resolve(strict=True)
+
     def _layout(self, elements: list[LayoutElement]):
         """Experimental. Input is a list of `LayoutElements`."""
         # NOTE remove warn when working in textual

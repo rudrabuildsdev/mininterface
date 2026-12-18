@@ -233,6 +233,12 @@ def _ipc_worker_loop(read_fd: int, write_fd: int, handlers: dict) -> None:
             handlers['CLEAR_OUTPUT']()
             continue
 
+        if command == IpcCommand.SET_ICON:
+            handler = handlers.get('SET_ICON')
+            if handler is not None:
+                handler(args[0])
+            continue
+
         if command == IpcCommand.SETTINGS:
             handlers['SETTINGS'](args[0])
             continue

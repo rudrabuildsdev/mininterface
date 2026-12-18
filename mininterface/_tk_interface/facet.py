@@ -1,6 +1,6 @@
 from datetime import datetime
 from pathlib import Path
-from tkinter import Label
+from tkinter import Label, PhotoImage
 from typing import TYPE_CHECKING
 from humanize import naturalsize
 
@@ -21,6 +21,11 @@ class TkFacet(Facet):
             self.adaptor.label.config(text=title)
             self.adaptor.label.pack(pady=5)
             self.adaptor._refresh_size()
+
+    def set_icon(self, path: str | Path):
+        super().set_icon(path)
+        self._icon_img = PhotoImage(file=path)
+        self.adaptor.iconphoto(True, self._icon_img)
 
     def _layout(self, elements: list[LayoutElement]):
         try:

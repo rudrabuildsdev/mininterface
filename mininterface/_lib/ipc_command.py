@@ -17,4 +17,5 @@ class IpcCommand(Enum):
     VALIDATE_RESULT = "validate_result"  # parent → child: result of a live validation round-trip
     OUTPUT = "output"            # parent → child: live print() text to stream
     CLEAR_OUTPUT = "clear_output"  # parent → child: clear the streamed-output widget
+    SET_ICON = "set_icon"          # parent → child: set the window icon
     SETTINGS = "settings"        # parent → child: the UI settings (sent once after spawn)

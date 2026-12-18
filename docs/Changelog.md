@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+* feat (GUI): `facet.set_icon(path)` sets the Tk window icon and validates the path in other interfaces
 * fix (windows): standalone `mininterface` dialogs no longer crash when the output is redirected and the answer contains non-ASCII characters (ex. `č`)
 
 ## 1.4.1 (2026-12-17)

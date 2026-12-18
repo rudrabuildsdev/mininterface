@@ -841,6 +841,43 @@ class TestWorkerLoopDispatch(_AdaptorHarness):
                        handlers={'CLEAR_OUTPUT': lambda: cleared.append(True), 'on_eof': lambda: None})
         self.assertEqual([True], cleared)
 
+    def test_set_icon_reaches_the_handler(self):
+        from mininterface._lib.ipc_command import IpcCommand
+        got = []
+        self._run_loop((IpcCommand.SET_ICON, Path("/tmp/icon.png")),
+                       handlers={'SET_ICON': got.append, 'on_eof': lambda: None})
+        self.assertEqual([Path("/tmp/icon.png")], got)
+
+    def test_parent_sends_set_icon_with_absolute_path(self):
+        from tempfile import TemporaryDirectory
+
+        from mininterface._lib.ipc_command import IpcCommand
+        from mininterface._tk_interface.subprocess_adaptor import _SubprocessTkFacet
+
+        class Process:
+            @staticmethod
+            def poll():
+                return None
+
+        class Adaptor:
+            _process = Process()
+            _write_fd = 1
+
+            def __init__(self):
+                self.sent = []
+
+            def _send(self, *frame):
+                self.sent.append(frame)
+
+        adaptor = Adaptor()
+        facet = _SubprocessTkFacet(adaptor, None)
+        with TemporaryDirectory() as directory:
+            icon = Path(directory, "icon.png")
+            icon.touch()
+            facet.set_icon(icon)
+
+        self.assertEqual([(IpcCommand.SET_ICON, icon.resolve())], adaptor.sent)
+
     def test_parent_clear_output_resets_history_without_child(self):
         adaptor = self._adaptor()
         adaptor._record_output("old text\n")
